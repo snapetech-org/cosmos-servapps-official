@@ -6,7 +6,7 @@ run-name: >-
   ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/') &&
       format('action:{0}:pool:{1}:tag:{2}', inputs.action || 'release', inputs.runner_pool || 'private', github.ref_name) ||
       github.event_name == 'workflow_dispatch' &&
-      format('action:{0}:pool:{1}', inputs.action || 'release', inputs.runner_pool || 'private') || format('action:publish:pool:private') }}
+      format('action:{0}:pool:{1}', inputs.action || 'release', inputs.runner_pool || 'private') || 'action:publish:pool:private' }}
 on:
   push:
     branches:
@@ -50,6 +50,7 @@ jobs:
       (
         true
       )
+    timeout-minutes: 60
     runs-on: ${{ fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-cosmos-servapps-official","ng-main-run-{0}","gha-{0}-deploy"]}}', github.run_id)) }}
     steps:
       # Always check out master at the root. Without an explicit ref, the
